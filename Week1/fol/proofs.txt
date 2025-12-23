@@ -1,0 +1,91 @@
+Premise-1: (P(f(a)))
+Premise-0: (~P(f(x)) V Q(g(x,y)))
+Premise-2: (~Q(g(a,b)))
+(~P(f(x)) V Q(g(x,y))) & (~Q(g(a,b))) -> (~P(f(x)))
+(P(f(a))) & (~P(f(x))) ->  Contradiction
+
+
+Premise-0: (P(f(g(x))))
+Premise-1: (~P(f(g(a))))
+(P(f(g(x)))) & (~P(f(g(a)))) ->  Contradiction
+
+
+Premise-2: (R(a,f(b)))
+Premise-5: (~R(a,d))
+(R(a,f(b))) & (~R(a,d)) ->  Contradiction
+
+
+Premise-5: (~Enemies(Alice,Charlie))
+Premise-4: (~Friends(Alice,Charlie))
+Premise-2: (Likes(Alice,Bob))
+Premise-1: (~Compatible(x,y) V Friends(x,y) V Enemies(x,y))
+Premise-0: (~Likes(x,y) V ~Likes(y,z) V Compatible(x,z))
+Premise-2: (Likes(Alice,Bob))
+(~Likes(x,y) V ~Likes(y,z) V Compatible(x,z)) & (Likes(Alice,Bob)) -> (~Likes(y,z) V Compatible(x,z))
+(~Compatible(x,y) V Friends(x,y) V Enemies(x,y)) & (~Likes(y,z) V Compatible(x,z)) -> (Friends(x,y) V Enemies(x,y) V ~Likes(y,y))
+(Likes(Alice,Bob)) & (Friends(x,y) V Enemies(x,y) V ~Likes(y,y)) -> (Friends(x,Bob) V Enemies(x,Bob))
+(~Friends(Alice,Charlie)) & (Friends(x,Bob) V Enemies(x,Bob)) -> (Enemies(Alice,Charlie))
+(~Enemies(Alice,Charlie)) & (Enemies(Alice,Charlie)) ->  Contradiction
+
+
+Premise-3: (Parent(f(f(f(a))),f(f(a))))
+Premise-0: (~Parent(x,y) V Ancestor(x,y))
+Premise-6: (~Ancestor(f(f(f(a))),a))
+Premise-5: (Parent(f(a),a))
+Premise-2: (~Ancestor(x,y) V ~Parent(y,z) V Ancestor(x,z))
+Premise-1: (~Ancestor(x,y) V ~Ancestor(y,z) V Ancestor(x,z))
+Premise-0: (~Parent(x,y) V Ancestor(x,y))
+Premise-4: (Parent(f(f(a)),f(a)))
+(~Parent(x,y) V Ancestor(x,y)) & (Parent(f(f(a)),f(a))) -> (Ancestor(f(f(a)),f(a)))
+(~Ancestor(x,y) V ~Ancestor(y,z) V Ancestor(x,z)) & (Ancestor(f(f(a)),f(a))) -> (~Ancestor(x,f(f(a))) V Ancestor(x,f(a)))
+(~Ancestor(x,y) V ~Parent(y,z) V Ancestor(x,z)) & (~Ancestor(x,f(f(a))) V Ancestor(x,f(a))) -> (~Parent(f(a),z) V Ancestor(x,z) V ~Ancestor(x,f(f(a))))
+(Parent(f(a),a)) & (~Parent(f(a),z) V Ancestor(x,z) V ~Ancestor(x,f(f(a)))) -> (Ancestor(x,a) V ~Ancestor(x,f(f(a))))
+(~Ancestor(f(f(f(a))),a)) & (Ancestor(x,a) V ~Ancestor(x,f(f(a)))) -> (~Ancestor(f(f(f(a))),f(f(a))))
+(~Parent(x,y) V Ancestor(x,y)) & (~Ancestor(f(f(f(a))),f(f(a)))) -> (~Parent(f(f(f(a))),f(f(a))))
+(Parent(f(f(f(a))),f(f(a)))) & (~Parent(f(f(f(a))),f(f(a)))) ->  Contradiction
+
+
+Premise-4: (P(f(c)))
+Premise-5: (~P(f(a)))
+(P(f(c))) & (~P(f(a))) ->  Contradiction
+
+
+Premise-4: (~Q(a))
+Premise-2: (S(f(b),g(c),h(d)))
+Premise-1: (R(a,f(b),g(c)))
+Premise-0: (~R(x,y,z) V ~S(y,z,w) V T(x,w))
+Premise-3: (~T(a,h(d)) V Q(a))
+(~R(x,y,z) V ~S(y,z,w) V T(x,w)) & (~T(a,h(d)) V Q(a)) -> (~R(x,y,z) V ~S(y,z,h(d)) V Q(x))
+(R(a,f(b),g(c))) & (~R(x,y,z) V ~S(y,z,h(d)) V Q(x)) -> (~S(f(b),g(c),h(d)) V Q(a))
+(S(f(b),g(c),h(d))) & (~S(f(b),g(c),h(d)) V Q(a)) -> (Q(a))
+(~Q(a)) & (Q(a)) ->  Contradiction
+
+
+Premise-2: (~Equal(a,b))
+Premise-1: (Member(a,cons(b,cons(c,nil))))
+Premise-0: (~Member(x,cons(y,z)) V Equal(x,y) V Member(x,z))
+Premise-3: (~Member(a,cons(c,nil)))
+(~Member(x,cons(y,z)) V Equal(x,y) V Member(x,z)) & (~Member(a,cons(c,nil))) -> (~Member(x,cons(y,cons(c,nil))) V Equal(x,y))
+(Member(a,cons(b,cons(c,nil)))) & (~Member(x,cons(y,cons(c,nil))) V Equal(x,y)) -> (Equal(a,b))
+(~Equal(a,b)) & (Equal(a,b)) ->  Contradiction
+
+
+Premise-2: (Edge(a,b))
+Premise-0: (~Edge(x,y) V Reach(x,y))
+Premise-5: (~Reach(a,c))
+(~Edge(x,y) V Reach(x,y)) & (~Reach(a,c)) -> (~Edge(x,y))
+(Edge(a,b)) & (~Edge(x,y)) ->  Contradiction
+
+
+Premise-2: (IsA(Dog,Mammal))
+Premise-1: (~IsA(x,Animal) V CanMove(x))
+Premise-5: (~CanMove(Fido))
+(~IsA(x,Animal) V CanMove(x)) & (~CanMove(Fido)) -> (~IsA(x,Animal))
+(IsA(Dog,Mammal)) & (~IsA(x,Animal)) ->  Contradiction
+
+
+Premise-3: (Member(e,A))
+Premise-4: (~Member(e,C))
+(Member(e,A)) & (~Member(e,C)) ->  Contradiction
+
+

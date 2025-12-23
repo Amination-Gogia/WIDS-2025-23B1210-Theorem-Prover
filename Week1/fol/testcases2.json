@@ -1,0 +1,17 @@
+{
+  "test_cases": [
+    {
+      "id": 9,
+      "description": "3-arity predicate resolution",
+      "clauses": [
+        ["~R(x,y,z)", "~S(y,z,w)", "T(x,w)"],
+        ["R(a,f(b),g(c))"],
+        ["S(f(b),g(c),h(d))"],
+        ["~T(a,h(d))", "Q(a)"],
+        ["~Q(a)"]
+      ],
+      "expected_result": "UNSAT",
+      "explanation": "R∧S→T, T(a,h(d)) derived, conflicts with ¬T∨Q and ¬Q"
+    }
+  ]
+}
